@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amada Rihanie</title>
+    <style>
+        :root {
+            --oro: #d4af37;
+            --blanco: #ffffff;
+            --noche: #050a14;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--noche);
+            color: var(--blanco);
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Estrellas de fondo */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+        }
+
+        /* Contenedor Principal */
+        .main-content {
+            max-width: 800px;
+            padding: 50px 20px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--oro);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            margin-bottom: 10px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        .subtitle {
+            font-style: italic;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        /* Zona de la Foto */
+        .photo-frame {
+            position: relative;
+            width: 280px;
+            height: 350px;
+            margin: 0 auto 50px;
+            border: 8px solid var(--blanco);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+            transform: rotate(-3deg);
+            transition: transform 0.5s;
+            overflow: hidden;
+            background: #222; /* Color de fondo si no hay imagen */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Sección de Agradecimientos */
+        .gracias-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--oro);
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Botón Mágico */
+        .magic-btn {
+            margin-top: 50px;
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid var(--oro);
+            color: var(--oro);
+            cursor: pointer;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: 0.4s;
+        }
+
+        .magic-btn:hover {
+            background: var(--oro);
+            color: var(--noche);
+            box-shadow: 0 0 20px var(--oro);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        footer {
+            margin-top: 100px;
+            padding-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--oro);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <div class="main-content">
+        <h1>Para Rihanie</h1>
+        <p class="subtitle">"En mi cielo personal, tú eres la estrella que más brilla"</p>
+
+        <div class="photo-frame">
+            <img src="20260403_152107.jpg" alt="Nuestra Foto Favorita" onerror="this.style.display='none'; document.getElementById('placeholder').style.display='block';">
+            <div id="placeholder" class="photo-placeholder" style="display:none;">
+                [ Coloca aquí tu foto favorita con Rihanie ]<br>
+                (Edita el código donde dice 'tu_foto.jpg')
+            </div>
+        </div>
+
+        <div class="gracias-section">
+            <div class="card">
+                <h3>Gracias por tu risa</h3>
+                <p>Porque tienes la capacidad de iluminar mis días más grises con solo un gesto. Eres mi refugio seguro.</p>
+            </div>
+            <div class="card">
+                <h3>Gracias por ser tú</h3>
+                <p>Rihanie, el mundo es un lugar mucho más hermoso simplemente porque tú caminas en él.</p>
+            </div>
+            <div class="card">
+                <h3>Gracias por el "nosotros"</h3>
+                <p>Por cada momento compartido, por los sueños que construimos y por el amor que crece día con día.</p>
+            </div>
+        </div>
+
+        <button class="magic-btn" onclick="lanzarMensaje()">Haz clic aquí, Rihanie</button>
+        
+        <footer>Hecho con amor para la persona más especial</footer>
+    </div>
+
+    <script>
+        // Generar estrellas aleatorias
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.backgroundColor = 'white';
+            star.style.borderRadius = '50%';
+            star.style.opacity = Math.random();
+            star.style.boxShadow = `0 0 ${Math.random() * 10}px white`;
+            starsContainer.appendChild(star);
+        }
+
+        function lanzarMensaje() {
+            const mensajes = [
+                "Eres el regalo más bonito que la vida me ha dado.",
+                "Te amo más de lo que las palabras pueden explicar.",
+                "Rihanie, eres mi pensamiento favorito al despertar.",
+                "Gracias por elegirme cada día.",
+                "Tú haces que todo valga la pena."
+            ];
+            const randomMsg = mensajes[Math.floor(Math.random() * mensajes.length)];
+            alert(randomMsg);
+        }
+    </script>
+</body>
+</html>
